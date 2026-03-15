@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agendar | Beauty Studio</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body style="background: url('img/bg-patron-rosa.jpg') repeat;">
+    <header>
+        <nav class="navbar">
+            <div id="zona-perfil" style="display: none; align-items: center; gap: 10px;">
+                <img id="foto-perfil" src="" alt="Perfil" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--pink-500);">
+                <div style="display: flex; flex-direction: column; line-height: 1.2;">
+                    <span id="nombre-perfil" style="font-weight: 600; color: var(--pink-900); font-size: 0.9rem;"></span>
+                    <button onclick="cerrarSesion()" style="background: none; border: none; color: var(--pink-600); cursor: pointer; text-align: left; font-size: 0.8rem; padding: 0;">Cerrar sesión</button>
+                </div>
+            </div>
+
+            <div class="logo">Beauty<span>Studio</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="catalogo.html">Tienda</a></li>
+                <li><a href="estilistas.html">Nuestras artistas</a></li>
+                <li id="nav-login"><a href="login.html">Ingresar</a></li>
+                <li id="nav-mis-citas" style="display: none;"><a href="mis_reservaciones.html" style="color: var(--pink-600); font-weight: bold;">Mis Citas</a></li>
+                <li><a href="reservaciones.html" class="btn-primary">Agendar cita</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="display: flex; justify-content: center; align-items: center;">
+        <div class="glass-panel" style="width: 100%; max-width: 600px;">
+            <h2 style="text-align: center; color: var(--pink-900);">Reserva tu cita</h2>
+            
+            <form id="form-reservacion">
+                <label>Selecciona tu servicio</label>
+                <select id="select-servicio" required>
+                    <option value="">Elegir servicio...</option>
+                    <option value="unas">Uñas acrílicas / Retoque</option>
+                    <option value="cabello">Balayage / Keratina</option>
+                    <option value="spa">Pestañas / Cejas</option>
+                </select>
+
+                <label>Elige a tu especialista</label>
+                <select id="select-estilista" required disabled>
+                    <option value="">Primero elige un servicio...</option>
+                </select>
+
+                <label>Fecha de la cita</label>
+                <input type="date" id="fecha-cita" required>
+
+                <label>Hora preferida (Intervalos de 1 hr)</label>
+                <input type="time" id="hora-cita" min="09:00" max="19:00" step="3600" required>
+
+                <button type="submit" class="btn-primary" style="width: 100%;">Continuar al pago</button>
+            </form>
+        </div>
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>

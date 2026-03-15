@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tienda | Beauty Studio</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+ <header>
+        <nav class="navbar">
+            <div id="zona-perfil" style="display: none; align-items: center; gap: 10px;">
+                <img id="foto-perfil" src="" alt="Perfil" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--pink-500);">
+                <div style="display: flex; flex-direction: column; line-height: 1.2;">
+                    <span id="nombre-perfil" style="font-weight: 600; color: var(--pink-900); font-size: 0.9rem;"></span>
+                    <button onclick="cerrarSesion()" style="background: none; border: none; color: var(--pink-600); cursor: pointer; text-align: left; font-size: 0.8rem; padding: 0;">Cerrar sesión</button>
+                </div>
+            </div>
+
+            <div class="logo">Beauty<span>Studio</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="catalogo.html">Tienda</a></li>
+                <li><a href="estilistas.html">Sobre nosotros</a></li>
+                <li id="nav-login"><a href="login.html">Ingresar</a></li>
+                <li id="nav-mis-citas" style="display: none;"><a href="mis_reservaciones.html" style="color: var(--pink-600); font-weight: bold;">Mis Citas</a></li>
+                
+                <li><a href="reservaciones.html" class="btn-primary">Agendar cita</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        <h2 class="section-title">Productos y Accesorios</h2>
+        <div class="grid-layout">
+            <div class="card"><img src="img/prod-kit-acrilico.jpg" alt="Kit Acrilico"><div class="card-body"><h3>Kit Acrílico Básico</h3><p>$500 MXN</p></div></div>
+            <div class="card"><img src="img/prod-aceite-cuticula.jpg" alt="Aceite"><div class="card-body"><h3>Aceite Cutícula Fresa</h3><p>$120 MXN</p></div></div>
+            <div class="card"><img src="img/prod-brochas-pinceles.jpg" alt="Pinceles"><div class="card-body"><h3>Set Pinceles Kolinsky</h3><p>$350 MXN</p></div></div>
+            <div class="card"><img src="img/prod-lampara-uv.jpg" alt="Lampara UV"><div class="card-body"><h3>Lámpara UV/LED 48W</h3><p>$600 MXN</p></div></div>
+            <div class="card"><img src="img/prod-geles-gama.jpg" alt="Gama Geles"><div class="card-body"><h3>Gama 6 Geles Semipermanentes</h3><p>$400 MXN</p></div></div>
+            <div class="card"><img src="img/prod-decoracion-cristales.jpg" alt="Cristales"><div class="card-body"><h3>Carrusel Cristales Swarovski</h3><p>$150 MXN</p></div></div>
+        </div>
+    </main>
+    <script src="js/main.js"></script>
+</body>
+</html>

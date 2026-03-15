@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Beauty Studio | Los Mochis</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body style="background: #ffffff;">
+    <header>
+        <nav class="navbar" style="background: rgba(255,255,255,0.9); box-shadow: 0 1px 10px rgba(0,0,0,0.05);">
+            <div id="zona-perfil" style="display: none; align-items: center; gap: 10px;">
+                <img id="foto-perfil" src="" alt="Perfil" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--pink-500);">
+                <div style="display: flex; flex-direction: column; line-height: 1.2;">
+                    <span id="nombre-perfil" style="font-weight: 600; color: var(--pink-900); font-size: 0.9rem;"></span>
+                    <button onclick="cerrarSesion()" style="background: none; border: none; color: var(--pink-600); cursor: pointer; text-align: left; font-size: 0.8rem; padding: 0;">Cerrar sesión</button>
+                </div>
+            </div>
+
+            <div class="logo" style="color: #333;">Beauty<span style="color: var(--pink-500);">Studio</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html" style="color: var(--pink-600);">Inicio</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="catalogo.html">Tienda</a></li>
+                <li><a href="estilistas.html">Conócenos</a></li>
+                <li id="nav-login"><a href="login.html">Ingresar</a></li>
+                <li id="nav-mis-citas" style="display: none;"><a href="mis_reservaciones.html" style="color: var(--pink-600); font-weight: bold;">Mis citas</a></li>
+                <li><a href="reservaciones.html" class="btn-primary" style="box-shadow: none;">Agendar cita</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-minimal">
+            <div class="hero-text anim-float">
+                <p style="text-transform: uppercase; letter-spacing: 3px; color: var(--pink-500); font-weight: 600; font-size: 0.9rem; margin-bottom: 15px;">Estudio de Belleza Exclusivo</p>
+                <h1 style="font-family: 'Poppins', sans-serif; font-size: 4rem; color: #111; line-height: 1.1; margin-bottom: 20px;">
+                    Resalta tu <br><span style="font-family: 'Dancing Script', cursive; color: var(--pink-600); font-size: 5.5rem; font-weight: 700;">belleza natural</span><span class="pink-dot">.</span>
+                </h1>
+                <p style="font-size: 1.2rem; color: #666; margin-bottom: 40px; font-weight: 300; max-width: 450px;">
+                    Un espacio diseñado para tu bienestar. Arte en uñas, colorimetría experta y cuidado personal de alta gama en Los Mochis.
+                </p>
+                <div style="display: flex; gap: 15px;">
+                    <a href="reservaciones.html" class="btn-primary" style="padding: 15px 35px; font-size: 1.1rem; box-shadow: 0 10px 20px rgba(247, 89, 171, 0.3);">Agendar ahora</a>
+                    <a href="servicios.html" class="btn-ghost" style="padding: 15px 35px; font-size: 1.1rem;">Ver menú</a>
+                </div>
+            </div>
+            <div class="hero-image-container anim-scale delay-1">
+                <img src="img/hero-portada.jpg" alt="Beauty Studio" class="hero-image">
+            </div>
+        </section>
+
+        <section class="container section-padding">
+            <div style="text-align: center; margin-bottom: 60px;" class="anim-float delay-1">
+                <h2 style="font-family: 'Poppins', sans-serif; font-size: 2.5rem; color: #111;">Nuestros servicios<span class="pink-dot">.</span></h2>
+                <div style="width: 60px; height: 3px; background: var(--pink-500); margin: 20px auto;"></div>
+            </div>
+            
+            <div class="grid-layout">
+                <div class="minimal-card anim-float delay-1">
+                    <img src="img/index-unas.jpg" alt="Uñas Acrílicas">
+                    <div style="padding: 25px 10px 0 10px; text-align: center;">
+                        <h3 style="font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--pink-900);">Nail Art</h3>
+                        <p style="color: #666; font-size: 0.95rem; margin-top: 10px;">Acrílico, estructuras perfectas y diseños en tendencia mundial.</p>
+                    </div>
+                </div>
+                <div class="minimal-card anim-float delay-2">
+                    <img src="img/index-cabello.jpg" alt="Colorimetría">
+                    <div style="padding: 25px 10px 0 10px; text-align: center;">
+                        <h3 style="font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--pink-900);">Colorimetría</h3>
+                        <p style="color: #666; font-size: 0.95rem; margin-top: 10px;">Balayage, corrección de color y tratamientos capilares premium.</p>
+                    </div>
+                </div>
+                <div class="minimal-card anim-float delay-3">
+                    <img src="img/index-spa.jpg" alt="Spa">
+                    <div style="padding: 25px 10px 0 10px; text-align: center;">
+                        <h3 style="font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--pink-900);">Cuidado Personal</h3>
+                        <p style="color: #666; font-size: 0.95rem; margin-top: 10px;">Diseño de mirada, lifting de pestañas y laminado de cejas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: var(--pink-100); padding: 80px 5%; text-align: center;" class="anim-float delay-2">
+            <div style="max-width: 800px; margin: 0 auto;">
+                <span style="font-size: 3rem; color: var(--pink-500);">"</span>
+                <h2 style="font-family: 'Dancing Script', cursive; font-size: 3rem; color: var(--pink-900); line-height: 1.3;">
+                    No solo transformamos tu imagen, creamos un momento de paz en tu día a día.
+                </h2>
+                <p style="margin-top: 20px; font-weight: 600; color: #333; text-transform: uppercase; letter-spacing: 2px;">El estándar Beauty Studio</p>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background: #ffffff; border-top: 1px solid var(--pink-200); color: #666; padding: 40px 20px; text-align: center;">
+        <p>Beauty Studio Los Mochis &copy; 2026. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

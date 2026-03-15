@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Conócenos | Beauty Studio</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+      <header>
+        <nav class="navbar">
+            <div id="zona-perfil" style="display: none; align-items: center; gap: 10px;">
+                <img id="foto-perfil" src="" alt="Perfil" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--pink-500);">
+                <div style="display: flex; flex-direction: column; line-height: 1.2;">
+                    <span id="nombre-perfil" style="font-weight: 600; color: var(--pink-900); font-size: 0.9rem;"></span>
+                    <button onclick="cerrarSesion()" style="background: none; border: none; color: var(--pink-600); cursor: pointer; text-align: left; font-size: 0.8rem; padding: 0;">Cerrar sesión</button>
+                </div>
+            </div>
+
+            <div class="logo">Beauty<span>Studio</span></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="catalogo.html">Tienda</a></li>
+                <li><a href="estilistas.html">Nuestras artistas</a></li>
+                <li id="nav-login"><a href="login.html">Ingresar</a></li>
+                <li id="nav-mis-citas" style="display: none;"><a href="mis_reservaciones.html" style="color: var(--pink-600); font-weight: bold;">Mis Citas</a></li>
+                
+                <li><a href="reservaciones.html" class="btn-primary">Agendar cita</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        <h2 class="section-title">Nuestras artistas</h2>
+        <div class="grid-layout">
+            <div class="card"><img src="img/staff-elena.jpg" alt="Elena"><div class="card-body"><h3>Elena Ruiz</h3><p style="color: var(--pink-600); font-weight: bold;">Master colorista</p><p class="desc">Especialista certificada internacionalmente, creadora de rubios perfectos y experta en salud capilar.</p></div></div>
+            <div class="card"><img src="img/staff-sofia.jpg" alt="Sofia"><div class="card-body"><h3>Sofía Castro</h3><p style="color: var(--pink-600); font-weight: bold;">Nail artist</p><p class="desc">Amante del detalle. Su pasión es transformar tus uñas en lienzos de arte con las últimas tendencias.</p></div></div>
+            <div class="card"><img src="img/staff-karla.jpg" alt="Karla"><div class="card-body"><h3>Karla Luna</h3><p style="color: var(--pink-600); font-weight: bold;">Especialista en keratinas</p><p class="desc">Magia pura para el control del frizz. Logra alisados duraderos protegiendo la estructura de tu cabello.</p></div></div>
+            <div class="card"><img src="img/staff-ana.jpg" alt="Ana"><div class="card-body"><h3>Ana Valdez</h3><p style="color: var(--pink-600); font-weight: bold;">Manicura rusa & gelish</p><p class="desc">Precisión milimétrica para una limpieza profunda de cutícula y esmaltados impecables que duran semanas.</p></div></div>
+            <div class="card"><img src="img/staff-diana.jpg" alt="Diana"><div class="card-body"><h3>Diana Mora</h3><p style="color: var(--pink-600); font-weight: bold;">Lashista & cejas</p><p class="desc">Arquitecta de miradas. Diseña cejas y aplica extensiones de pestañas que resaltan tu belleza natural.</p></div></div>
+        </div>
+    </main>
+</body>
+<script src="js/main.js"></script>
+</html>

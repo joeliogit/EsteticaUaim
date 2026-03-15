@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso | Beauty Studio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body style="background: url('img/bg-login-estetica.jpg') center/cover; justify-content: center; align-items: center; min-height: 100vh;">
+    
+
+
+
+    <div class="glass-panel" style="width: 100%; max-width: 400px; text-align: center; padding: 2rem; background: rgba(255,255,255,0.9); border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 100px;">
+        <h2 style="margin-bottom: 10px; font-family: 'Dancing Script', cursive; color: var(--pink-900); font-size: 3rem;">¡Hola de nuevo!</h2>
+        <p style="margin-bottom: 20px; font-family: 'Poppins', sans-serif;">Inicia sesión de forma segura para ver y agendar tus citas</p>
+        
+        <div id="g_id_onload"
+             data-client_id="430060962902-n7mf4gvnchnt4tlfrobr212sn7u5vhdr.apps.googleusercontent.com"
+             data-context="signin"
+             data-ux_mode="popup"
+             data-callback="manejarRespuestaGoogle"
+             data-auto_prompt="false">
+        </div>
+
+        <div style="display: flex; justify-content: center; margin: 30px 0;">
+            <div class="g_id_signin"
+                 data-type="standard"
+                 data-shape="pill"
+                 data-theme="outline"
+                 data-text="signin_with"
+                 data-size="large"
+                 data-logo_alignment="left">
+            </div>
+        </div>
+    </div>
+
+ <script>
+        // Esta función atrapa la respuesta exitosa de Google
+        function manejarRespuestaGoogle(response) {
+            
+            // 1. Decodificar los datos que nos manda Google
+            const base64Url = response.credential.split('.')[1];
+            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+            
+            const datosUsuario = JSON.parse(jsonPayload);
+            
+            // 2. Enviar los datos al servidor PHP para guardarlos en MySQL
+            fetch('api/auth_google.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    nombre: datosUsuario.name,
+                    email: datosUsuario.email,
+                    foto: datosUsuario.picture
+                })
+            })
+            .then(respuesta => respuesta.json())
+            .then(data => {
+                if(data.exito) {
+                    // Guardar ID y sesión localmente
+                    localStorage.setItem('sesionActiva', 'true');
+                    localStorage.setItem('usuarioNombre', datosUsuario.name);
+                    localStorage.setItem('usuarioEmail', datosUsuario.email);
+                    localStorage.setItem('usuarioFoto', datosUsuario.picture);
+                    localStorage.setItem('id_usuario_db', data.id_usuario); // Guardamos su ID de la base de datos
+                    
+                    // 3. Forzar el salto a la página de reservaciones
+                    window.location.replace('reservaciones.html');
+                } else {
+                    alert("Hubo un error al registrar tu usuario en la base de datos.");
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        }
+    </script>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
