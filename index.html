@@ -2,12 +2,16 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Beauty Studio | Los Mochis</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Beauty Studio Los Mochis — Salón de belleza premium. Uñas acrílicas, colorimetría, cuidado personal. Agenda tu cita en línea.">
+    <title>Beauty Studio | Salón de Belleza Premium en Los Mochis</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body style="background: #ffffff;">
+
+    <!-- ===== NAVBAR ===== -->
     <header>
-        <nav class="navbar" style="background: rgba(255,255,255,0.9); box-shadow: 0 1px 10px rgba(0,0,0,0.05);">
+        <nav class="navbar" style="background: rgba(255,255,255,0.95); box-shadow: 0 1px 10px rgba(0,0,0,0.05);">
             <div id="zona-perfil" style="display: none; align-items: center; gap: 10px;">
                 <img id="foto-perfil" src="" alt="Perfil" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--pink-500);">
                 <div style="display: flex; flex-direction: column; line-height: 1.2;">
@@ -17,7 +21,12 @@
             </div>
 
             <div class="logo" style="color: #333;">Beauty<span style="color: var(--pink-500);">Studio</span></div>
-            <ul class="nav-links">
+
+            <button class="hamburger" id="hamburger-btn" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
                 <li><a href="index.html" style="color: var(--pink-600);">Inicio</a></li>
                 <li><a href="servicios.html">Servicios</a></li>
                 <li><a href="catalogo.html">Tienda</a></li>
@@ -30,69 +39,220 @@
     </header>
 
     <main>
+        <!-- ===== HERO SECTION ===== -->
         <section class="hero-minimal">
             <div class="hero-text anim-float">
-                <p style="text-transform: uppercase; letter-spacing: 3px; color: var(--pink-500); font-weight: 600; font-size: 0.9rem; margin-bottom: 15px;">Estudio de Belleza Exclusivo</p>
-                <h1 style="font-family: 'Poppins', sans-serif; font-size: 4rem; color: #111; line-height: 1.1; margin-bottom: 20px;">
-                    Resalta tu <br><span style="font-family: 'Dancing Script', cursive; color: var(--pink-600); font-size: 5.5rem; font-weight: 700;">belleza natural</span><span class="pink-dot">.</span>
+                <p style="text-transform: uppercase; letter-spacing: 3px; color: var(--pink-500); font-weight: 600; font-size: 0.85rem; margin-bottom: 15px;">Estudio de Belleza Exclusivo</p>
+                <h1 style="font-family: 'Poppins', sans-serif; font-size: 3.8rem; color: #111; line-height: 1.1; margin-bottom: 20px;">
+                    Resalta tu <br><span style="font-family: 'Dancing Script', cursive; color: var(--pink-600); font-size: 5rem; font-weight: 700;">belleza natural</span><span class="pink-dot">.</span>
                 </h1>
-                <p style="font-size: 1.2rem; color: #666; margin-bottom: 40px; font-weight: 300; max-width: 450px;">
+                <p style="font-size: 1.15rem; color: #666; margin-bottom: 30px; font-weight: 300; max-width: 480px; line-height: 1.7;">
                     Un espacio diseñado para tu bienestar. Arte en uñas, colorimetría experta y cuidado personal de alta gama en Los Mochis.
                 </p>
-                <div style="display: flex; gap: 15px;">
-                    <a href="reservaciones.html" class="btn-primary" style="padding: 15px 35px; font-size: 1.1rem; box-shadow: 0 10px 20px rgba(247, 89, 171, 0.3);">Agendar ahora</a>
-                    <a href="servicios.html" class="btn-ghost" style="padding: 15px 35px; font-size: 1.1rem;">Ver menú</a>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <a href="reservaciones.html" class="btn-primary" style="padding: 15px 35px; font-size: 1.05rem; box-shadow: 0 10px 20px rgba(247, 89, 171, 0.3);">Agendar ahora</a>
+                    <a href="servicios.html" class="btn-ghost" style="padding: 15px 35px; font-size: 1.05rem;">Ver servicios</a>
+                </div>
+
+                <!-- Estadísticas -->
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="stat-number" data-target="500">0</div>
+                        <div class="stat-label">Clientes felices</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="stat-number" data-target="5">0</div>
+                        <div class="stat-label">Años de experiencia</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="stat-number" style="color: var(--pink-600);">4.9★</div>
+                        <div class="stat-label">Calificación promedio</div>
+                    </div>
                 </div>
             </div>
+
             <div class="hero-image-container anim-scale delay-1">
-                <img src="img/hero-portada.jpg" alt="Beauty Studio" class="hero-image">
+                <img src="img/hero-portada.jpg" alt="Beauty Studio Los Mochis" class="hero-image">
             </div>
         </section>
 
-        <section class="container section-padding">
-            <div style="text-align: center; margin-bottom: 60px;" class="anim-float delay-1">
+        <!-- ===== ¿POR QUÉ ELEGIRNOS? ===== -->
+        <section class="features-section">
+            <div class="scroll-reveal" style="margin-bottom: 60px;">
+                <p style="text-transform: uppercase; letter-spacing: 3px; color: var(--pink-500); font-weight: 600; font-size: 0.8rem; margin-bottom: 10px;">La experiencia Beauty Studio</p>
+                <h2 style="font-family: 'Poppins', sans-serif; font-size: 2.5rem; color: #111;">¿Por qué elegirnos?</h2>
+                <div style="width: 60px; height: 3px; background: var(--pink-500); margin: 20px auto 0;"></div>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-box scroll-reveal">
+                    <div class="feature-icon">💎</div>
+                    <h3>Productos Premium</h3>
+                    <p>Solo usamos marcas de primera línea para garantizar resultados profesionales duraderos.</p>
+                </div>
+                <div class="feature-box scroll-reveal">
+                    <div class="feature-icon">👩‍🎨</div>
+                    <h3>Artistas Certificadas</h3>
+                    <p>Nuestro equipo se capacita constantemente con las últimas tendencias internacionales.</p>
+                </div>
+                <div class="feature-box scroll-reveal">
+                    <div class="feature-icon">🕐</div>
+                    <h3>Agenda en Línea</h3>
+                    <p>Reserva tu cita desde cualquier dispositivo, sin llamadas ni esperas. 100% digital.</p>
+                </div>
+                <div class="feature-box scroll-reveal">
+                    <div class="feature-icon">💳</div>
+                    <h3>Pago Seguro</h3>
+                    <p>Paga tu anticipo con tarjeta de crédito o débito de forma rápida y protegida con Stripe.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SERVICIOS DESTACADOS ===== -->
+        <section class="container section-padding" style="background: #fff;">
+            <div style="text-align: center; margin-bottom: 60px;" class="scroll-reveal">
+                <p style="text-transform: uppercase; letter-spacing: 3px; color: var(--pink-500); font-weight: 600; font-size: 0.8rem; margin-bottom: 10px;">Lo que hacemos</p>
                 <h2 style="font-family: 'Poppins', sans-serif; font-size: 2.5rem; color: #111;">Nuestros servicios<span class="pink-dot">.</span></h2>
                 <div style="width: 60px; height: 3px; background: var(--pink-500); margin: 20px auto;"></div>
             </div>
             
             <div class="grid-layout">
-                <div class="minimal-card anim-float delay-1">
+                <div class="minimal-card scroll-reveal">
                     <img src="img/index-unas.jpg" alt="Uñas Acrílicas">
                     <div style="padding: 25px 10px 0 10px; text-align: center;">
                         <h3 style="font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--pink-900);">Nail Art</h3>
                         <p style="color: #666; font-size: 0.95rem; margin-top: 10px;">Acrílico, estructuras perfectas y diseños en tendencia mundial.</p>
+                        <p style="color: var(--pink-600); font-weight: 600; margin-top: 8px; font-family: 'Poppins', sans-serif;">Desde $200 MXN</p>
                     </div>
                 </div>
-                <div class="minimal-card anim-float delay-2">
+                <div class="minimal-card scroll-reveal">
                     <img src="img/index-cabello.jpg" alt="Colorimetría">
                     <div style="padding: 25px 10px 0 10px; text-align: center;">
                         <h3 style="font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--pink-900);">Colorimetría</h3>
                         <p style="color: #666; font-size: 0.95rem; margin-top: 10px;">Balayage, corrección de color y tratamientos capilares premium.</p>
+                        <p style="color: var(--pink-600); font-weight: 600; margin-top: 8px; font-family: 'Poppins', sans-serif;">Desde $250 MXN</p>
                     </div>
                 </div>
-                <div class="minimal-card anim-float delay-3">
-                    <img src="img/index-spa.jpg" alt="Spa">
+                <div class="minimal-card scroll-reveal">
+                    <img src="img/index-spa.jpg" alt="Spa y Cuidado Personal">
                     <div style="padding: 25px 10px 0 10px; text-align: center;">
                         <h3 style="font-family: 'Dancing Script', cursive; font-size: 2rem; color: var(--pink-900);">Cuidado Personal</h3>
                         <p style="color: #666; font-size: 0.95rem; margin-top: 10px;">Diseño de mirada, lifting de pestañas y laminado de cejas.</p>
+                        <p style="color: var(--pink-600); font-weight: 600; margin-top: 8px; font-family: 'Poppins', sans-serif;">Desde $300 MXN</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section style="background: var(--pink-100); padding: 80px 5%; text-align: center;" class="anim-float delay-2">
+        <!-- ===== FRASE / QUOTE ===== -->
+        <section style="background: var(--pink-100); padding: 80px 5%; text-align: center;" class="scroll-reveal">
             <div style="max-width: 800px; margin: 0 auto;">
                 <span style="font-size: 3rem; color: var(--pink-500);">"</span>
-                <h2 style="font-family: 'Dancing Script', cursive; font-size: 3rem; color: var(--pink-900); line-height: 1.3;">
+                <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--pink-900); line-height: 1.3;">
                     No solo transformamos tu imagen, creamos un momento de paz en tu día a día.
                 </h2>
-                <p style="margin-top: 20px; font-weight: 600; color: #333; text-transform: uppercase; letter-spacing: 2px;">El estándar Beauty Studio</p>
+                <p style="margin-top: 20px; font-weight: 600; color: #333; text-transform: uppercase; letter-spacing: 2px; font-size: 0.85rem;">El estándar Beauty Studio</p>
             </div>
+        </section>
+
+        <!-- ===== TESTIMONIOS ===== -->
+        <section class="testimonials-section">
+            <div style="text-align: center; margin-bottom: 60px;" class="scroll-reveal">
+                <p style="text-transform: uppercase; letter-spacing: 3px; color: var(--pink-500); font-weight: 600; font-size: 0.8rem; margin-bottom: 10px;">Reseñas reales</p>
+                <h2 style="font-family: 'Poppins', sans-serif; font-size: 2.5rem; color: #111;">Lo que dicen nuestras clientas<span class="pink-dot">.</span></h2>
+                <div style="width: 60px; height: 3px; background: var(--pink-500); margin: 20px auto;"></div>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card scroll-reveal">
+                    <div class="quote-icon">"</div>
+                    <p>Mis uñas quedaron increíbles. Sofía es una artista, tiene una paciencia y un detalle que no he encontrado en ningún otro lugar. ¡100% recomendado!</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MR</div>
+                        <div>
+                            <div class="testimonial-name">María Rodríguez</div>
+                            <div class="testimonial-date">⭐⭐⭐⭐⭐ · Hace 2 semanas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card scroll-reveal">
+                    <div class="quote-icon">"</div>
+                    <p>Elena hizo un balayage perfecto en mi cabello. El color quedó exactamente como lo imaginaba. El ambiente del salón es super relajante.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">LG</div>
+                        <div>
+                            <div class="testimonial-name">Laura González</div>
+                            <div class="testimonial-date">⭐⭐⭐⭐⭐ · Hace 1 mes</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card scroll-reveal">
+                    <div class="quote-icon">"</div>
+                    <p>Me encanta poder agendar en línea y pagar mi anticipo sin complicaciones. Diana hizo un lifting de pestañas que me cambió la mirada.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">PC</div>
+                        <div>
+                            <div class="testimonial-name">Paola Castillo</div>
+                            <div class="testimonial-date">⭐⭐⭐⭐⭐ · Hace 3 semanas</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CTA FINAL ===== -->
+        <section class="cta-section scroll-reveal">
+            <h2>¿Lista para brillar?</h2>
+            <p>Agenda tu cita hoy y vive la experiencia Beauty Studio. Tu transformación comienza con un solo clic.</p>
+            <a href="reservaciones.html" class="btn-cta">Reservar mi cita →</a>
         </section>
     </main>
 
-    <footer style="background: #ffffff; border-top: 1px solid var(--pink-200); color: #666; padding: 40px 20px; text-align: center;">
-        <p>Beauty Studio Los Mochis &copy; 2026. Todos los derechos reservados.</p>
+    <!-- ===== FOOTER PREMIUM ===== -->
+    <footer class="footer-premium">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">Beauty<span>Studio</span></div>
+                <p>Salón de belleza premium en Los Mochis. Expertos en nail art, colorimetría y cuidado personal.</p>
+                <div class="footer-social">
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="Facebook">📘</a>
+                    <a href="#" title="WhatsApp">💬</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="catalogo.html">Tienda</a></li>
+                    <li><a href="estilistas.html">Conócenos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Servicios</h4>
+                <ul>
+                    <li><a href="servicios.html">Uñas acrílicas</a></li>
+                    <li><a href="servicios.html">Colorimetría</a></li>
+                    <li><a href="servicios.html">Keratinas</a></li>
+                    <li><a href="servicios.html">Pestañas y cejas</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="#">📍 Los Mochis, Sinaloa</a></li>
+                    <li><a href="#">📞 (668) 123-4567</a></li>
+                    <li><a href="#">✉️ hola@beautystudio.mx</a></li>
+                    <li><a href="#">🕐 Lun-Sáb: 9:00 - 19:00</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Beauty Studio Los Mochis &copy; 2026. Todos los derechos reservados. Pagos seguros con Stripe.</p>
+        </div>
     </footer>
 
     <script src="js/main.js"></script>

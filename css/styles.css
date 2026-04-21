@@ -1,6 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
+    --pink-50:  #fff5f9;
     --pink-100: #fff0f6;
     --pink-200: #ffd6e7;
     --pink-300: #ffadd2;
@@ -31,31 +32,69 @@ h1 { font-size: 4.5rem; }
 h2 { font-size: 3rem; }
 h3 { font-size: 2rem; }
 
-/* --- NAVBAR --- */
+/* ===================================================================
+   NAVBAR
+   =================================================================== */
 .navbar {
     display: flex; justify-content: space-between; align-items: center;
     padding: 15px 5%; background: var(--white-glass);
     backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000;
     box-shadow: 0 4px 30px rgba(235, 47, 150, 0.1);
 }
-.logo { font-size: 2.5rem; font-weight: 700; cursor: pointer;}
+.logo { font-size: 2.5rem; font-weight: 700; cursor: pointer; }
 .logo span { color: var(--pink-600); }
 .nav-links { display: flex; gap: 20px; list-style: none; align-items: center; }
 .nav-links a { text-decoration: none; color: var(--pink-900); font-weight: 500; transition: 0.3s; }
 .nav-links a:hover { color: var(--pink-500); }
 
-/* --- BOTONES --- */
+/* Hamburguesa (móvil) */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 1100;
+    background: none;
+    border: none;
+    padding: 5px;
+}
+.hamburger span {
+    width: 28px;
+    height: 3px;
+    background: var(--pink-900);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+
+/* ===================================================================
+   BOTONES
+   =================================================================== */
 .btn-primary {
     background: var(--gradient-btn); color: white !important;
     padding: 12px 28px; border-radius: 30px; border: none;
     font-weight: 600; cursor: pointer;
     box-shadow: 0 8px 20px rgba(235, 47, 150, 0.3);
-    transition: transform 0.3s; text-decoration: none; display: inline-block;
+    transition: transform 0.3s, box-shadow 0.3s; text-decoration: none; display: inline-block;
+    font-family: 'Poppins', sans-serif; font-size: 0.95rem;
 }
 .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(235, 47, 150, 0.5); }
 
-/* --- CONTENEDORES Y GLASSMORPHISM --- */
-.container { padding: 60px 5%; max-width: 1200px; margin: 0 auto; flex: 1; }
+.btn-ghost {
+    background: transparent; border: 2px solid var(--pink-500);
+    color: var(--pink-600) !important; padding: 12px 28px;
+    border-radius: 30px; font-weight: 600; text-decoration: none;
+    transition: 0.3s; display: inline-block;
+    font-family: 'Poppins', sans-serif;
+}
+.btn-ghost:hover { background: var(--pink-50); transform: translateY(-3px); }
+
+/* ===================================================================
+   CONTENEDORES Y GLASSMORPHISM
+   =================================================================== */
+.container { padding: 60px 5%; max-width: 1200px; margin: 0 auto; flex: 1; width: 100%; }
 .glass-panel {
     background: var(--white-glass); backdrop-filter: blur(15px);
     border: 1px solid rgba(255,255,255,0.5); border-radius: 20px;
@@ -63,7 +102,9 @@ h3 { font-size: 2rem; }
 }
 .section-title { text-align: center; margin-bottom: 40px; }
 
-/* --- GRID IMÁGENES --- */
+/* ===================================================================
+   GRID DE IMÁGENES / CARDS
+   =================================================================== */
 .grid-layout { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
 .card {
     background: white; border-radius: 15px; overflow: hidden;
@@ -72,17 +113,24 @@ h3 { font-size: 2rem; }
 .card:hover { transform: translateY(-10px); }
 .card img { width: 100%; height: 250px; object-fit: cover; }
 .card-body { padding: 20px; text-align: center; }
-.card-body p.desc { font-size: 0.9rem; margin-top: 10px; color: #666; font-family: 'Poppins', sans-serif;}
+.card-body p.desc { font-size: 0.9rem; margin-top: 10px; color: #666; font-family: 'Poppins', sans-serif; }
 
-/* --- FORMULARIOS --- */
+/* ===================================================================
+   FORMULARIOS
+   =================================================================== */
 input, select {
     width: 100%; padding: 12px; margin-top: 8px; margin-bottom: 20px;
     border: 2px solid var(--pink-200); border-radius: 10px;
     background: rgba(255,255,255,0.9); font-family: 'Poppins';
 }
 input:focus, select:focus { outline: none; border-color: var(--pink-500); }
+label {
+    font-weight: 500; font-size: 0.9rem; color: #555;
+}
 
-/* --- VENTANA EMERGENTE (MODAL) --- */
+/* ===================================================================
+   MODAL
+   =================================================================== */
 .modal-overlay {
     display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: center;
@@ -92,67 +140,21 @@ input:focus, select:focus { outline: none; border-color: var(--pink-500); }
     max-width: 400px; width: 90%; box-shadow: 0 15px 30px rgba(0,0,0,0.2);
 }
 
-/* --- FOOTER --- */
+/* ===================================================================
+   FOOTER
+   =================================================================== */
 footer {
     background: var(--pink-900); color: var(--pink-100);
     text-align: center; padding: 30px 20px; margin-top: auto;
 }
-/* --- NUEVOS ESTILOS PARA EL INDEX PREMIUM --- */
 
-/* Animaciones de entrada */
+/* ===================================================================
+   ANIMACIONES
+   =================================================================== */
 @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(30px); }
     to { opacity: 1; transform: translateY(0); }
 }
-
-.animate-fade-in { animation: fadeInUp 0.8s ease-out forwards; }
-.animate-delay-1 { animation-delay: 0.2s; }
-.animate-delay-2 { animation-delay: 0.4s; }
-
-/* Sección: Por qué elegirnos */
-.features-section {
-    background: white; padding: 80px 5%; text-align: center;
-}
-.feature-box {
-    padding: 30px; border-radius: 15px; transition: 0.3s;
-    background: var(--pink-100); border: 1px solid var(--pink-200);
-}
-.feature-box:hover {
-    background: white; transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(235, 47, 150, 0.15);
-}
-.feature-icon { font-size: 2.5rem; color: var(--pink-600); margin-bottom: 15px; display: block;}
-
-/* Sección: Testimonios */
-.testimonials-section {
-    padding: 80px 5%; background: var(--gradient-bg); text-align: center;
-}
-.testimonial-card {
-    background: var(--white-glass); backdrop-filter: blur(10px);
-    padding: 30px; border-radius: 20px; text-align: left;
-    box-shadow: 0 8px 32px rgba(235, 47, 150, 0.1);
-    position: relative; border: 1px solid rgba(255,255,255,0.5);
-}
-.testimonial-card::before {
-    content: '"'; position: absolute; top: -10px; right: 20px;
-    font-size: 5rem; font-family: 'Dancing Script', cursive; color: var(--pink-300); opacity: 0.5;
-}
-
-/* Modal Emergente de Bienvenida (Banner sutil) */
-.toast-banner {
-    position: fixed; bottom: 20px; right: -400px; width: 320px;
-    background: white; padding: 20px; border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 9999;
-    border-left: 5px solid var(--pink-500);
-    transition: right 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-.toast-banner.show { right: 20px; }
-.toast-close { position: absolute; top: 10px; right: 10px; cursor: pointer; color: #999; border: none; background: none; font-size: 1rem;}
-/* ==========================================================================
-   NUEVOS ESTILOS: DISEÑO MINIMALISTA Y ANIMACIONES (INDEX)
-   ========================================================================== */
-
-/* Animaciones Premium Suaves */
 @keyframes floatUp {
     from { opacity: 0; transform: translateY(40px); }
     to { opacity: 1; transform: translateY(0); }
@@ -161,18 +163,45 @@ footer {
     from { opacity: 0; transform: scale(0.95); }
     to { opacity: 1; transform: scale(1); }
 }
+@keyframes countUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.animate-fade-in { animation: fadeInUp 0.8s ease-out forwards; }
+.animate-delay-1 { animation-delay: 0.2s; }
+.animate-delay-2 { animation-delay: 0.4s; }
 
 .anim-float { animation: floatUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; opacity: 0; }
 .anim-scale { animation: scaleIn 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; opacity: 0; }
 .delay-1 { animation-delay: 0.2s; }
 .delay-2 { animation-delay: 0.4s; }
 .delay-3 { animation-delay: 0.6s; }
+.delay-4 { animation-delay: 0.8s; }
 
-/* Hero Minimalista (Mitad texto, mitad imagen) */
+/* Scroll reveal */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===================================================================
+   HERO PREMIUM (INDEX)
+   =================================================================== */
 .hero-minimal {
     display: flex; align-items: center; justify-content: space-between;
-    min-height: 85vh; padding: 0 5%; gap: 50px;
+    min-height: 90vh; padding: 0 5%; gap: 50px;
     background: linear-gradient(to right, #ffffff 50%, var(--pink-100) 50%);
+    position: relative; overflow: hidden;
 }
 .hero-text { flex: 1; max-width: 600px; padding: 40px 0; }
 .hero-image-container { flex: 1; display: flex; justify-content: flex-end; }
@@ -182,7 +211,86 @@ footer {
     box-shadow: -20px 20px 0px var(--pink-200);
 }
 
-/* Tarjetas limpias (Sin bordes duros) */
+/* Estadísticas del hero */
+.hero-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 40px;
+    padding-top: 30px;
+    border-top: 1px solid #eee;
+}
+.hero-stat {
+    text-align: left;
+}
+.hero-stat .stat-number {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--pink-600);
+    line-height: 1;
+}
+.hero-stat .stat-label {
+    font-size: 0.8rem;
+    color: #999;
+    margin-top: 4px;
+}
+
+/* ===================================================================
+   SECCIÓN: POR QUÉ ELEGIRNOS (INDEX)
+   =================================================================== */
+.features-section {
+    background: white;
+    padding: 100px 5%;
+    text-align: center;
+}
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.feature-box {
+    padding: 35px 25px;
+    border-radius: 20px;
+    transition: all 0.4s ease;
+    background: #fafafa;
+    border: 1px solid #f0f0f0;
+    text-align: center;
+}
+.feature-box:hover {
+    background: white;
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(235, 47, 150, 0.12);
+    border-color: var(--pink-200);
+}
+.feature-icon {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, var(--pink-100), var(--pink-200));
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 1.8rem;
+}
+.feature-box h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 10px;
+}
+.feature-box p {
+    font-size: 0.9rem;
+    color: #888;
+    line-height: 1.6;
+}
+
+/* ===================================================================
+   SECCIÓN: SERVICIOS PREVIEW (INDEX)
+   =================================================================== */
 .minimal-card {
     background: #ffffff; border-radius: 0; padding-bottom: 20px;
     transition: all 0.4s ease; border-bottom: 3px solid transparent;
@@ -194,15 +302,269 @@ footer {
 }
 .minimal-card img { border-radius: 15px; height: 300px; width: 100%; object-fit: cover; }
 
-/* Botón Ghost Minimalista */
-.btn-ghost {
-    background: transparent; border: 2px solid var(--pink-500);
-    color: var(--pink-600) !important; padding: 12px 28px;
-    border-radius: 30px; font-weight: 600; text-decoration: none;
-    transition: 0.3s; display: inline-block;
+/* ===================================================================
+   SECCIÓN: TESTIMONIOS (INDEX)
+   =================================================================== */
+.testimonials-section {
+    padding: 100px 5%;
+    background: linear-gradient(135deg, #faf0f5 0%, #ffffff 100%);
 }
-.btn-ghost:hover { background: var(--pink-50); transform: translateY(-3px); }
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.testimonial-card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: left;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+    position: relative;
+    border: 1px solid #f5f5f5;
+    transition: all 0.3s ease;
+}
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(235, 47, 150, 0.1);
+}
+.testimonial-card .quote-icon {
+    font-size: 2.5rem;
+    color: var(--pink-300);
+    line-height: 1;
+    margin-bottom: 10px;
+}
+.testimonial-card p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.testimonial-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+}
+.testimonial-name {
+    font-weight: 600;
+    color: #222;
+    font-size: 0.9rem;
+}
+.testimonial-date {
+    font-size: 0.75rem;
+    color: #bbb;
+}
+
+/* ===================================================================
+   SECCIÓN: CTA FINAL (INDEX)
+   =================================================================== */
+.cta-section {
+    background: linear-gradient(135deg, var(--pink-600) 0%, #c2185b 50%, var(--pink-900) 100%);
+    padding: 100px 5%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.cta-section::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%);
+    border-radius: 50%;
+}
+.cta-section h2 {
+    color: white;
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+}
+.cta-section p {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.15rem;
+    max-width: 500px;
+    margin: 0 auto 35px;
+}
+.btn-cta {
+    background: white;
+    color: var(--pink-600) !important;
+    padding: 16px 40px;
+    border-radius: 30px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-block;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.btn-cta:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+/* ===================================================================
+   FOOTER PREMIUM (INDEX)
+   =================================================================== */
+.footer-premium {
+    background: #111;
+    color: #aaa;
+    padding: 60px 5% 30px;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #222;
+}
+.footer-brand .logo {
+    color: white;
+    margin-bottom: 15px;
+}
+.footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: #777;
+}
+.footer-col h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 10px; }
+.footer-col ul li a {
+    color: #777;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+.footer-col ul li a:hover { color: var(--pink-500); }
+.footer-bottom {
+    text-align: center;
+    padding-top: 25px;
+    font-size: 0.8rem;
+    color: #555;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.footer-social {
+    display: flex;
+    gap: 12px;
+    margin-top: 15px;
+}
+.footer-social a {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.3s;
+}
+.footer-social a:hover {
+    background: var(--pink-600);
+    color: white;
+}
 
 /* Detalles estéticos */
 .pink-dot { color: var(--pink-500); font-size: 1.5rem; line-height: 0; }
 .section-padding { padding: 100px 5%; }
+
+/* ===================================================================
+   TOAST BANNER
+   =================================================================== */
+.toast-banner {
+    position: fixed; bottom: 20px; right: -400px; width: 320px;
+    background: white; padding: 20px; border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2); z-index: 9999;
+    border-left: 5px solid var(--pink-500);
+    transition: right 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+.toast-banner.show { right: 20px; }
+.toast-close { position: absolute; top: 10px; right: 10px; cursor: pointer; color: #999; border: none; background: none; font-size: 1rem; }
+
+/* ===================================================================
+   RESPONSIVE
+   =================================================================== */
+@media (max-width: 900px) {
+    .hamburger { display: flex; }
+    
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 280px;
+        height: 100vh;
+        background: white;
+        flex-direction: column;
+        padding: 80px 30px 30px;
+        gap: 15px;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 1050;
+        align-items: flex-start;
+    }
+    .nav-links.open { right: 0; }
+    
+    .hero-minimal {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 5%;
+        min-height: auto;
+        background: linear-gradient(to bottom, #ffffff 30%, var(--pink-100) 100%);
+    }
+    .hero-text { max-width: 100%; }
+    .hero-text h1 { font-size: 2.5rem !important; }
+    .hero-text h1 span { font-size: 3.5rem !important; }
+    .hero-stats { justify-content: center; }
+    .hero-image { max-width: 350px; height: 400px; }
+    
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    
+    .testimonials-grid { grid-template-columns: 1fr; }
+    
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .cta-section h2 { font-size: 2.5rem; }
+
+    h1 { font-size: 3rem; }
+    h2 { font-size: 2.2rem; }
+}
+
+@media (max-width: 600px) {
+    .features-grid { grid-template-columns: 1fr; }
+    
+    .footer-grid { grid-template-columns: 1fr; }
+    
+    .hero-stats { flex-direction: column; gap: 15px; align-items: center; }
+}

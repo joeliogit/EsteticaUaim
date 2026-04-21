@@ -2,79 +2,240 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acceso | Beauty Studio</title>
     <link rel="stylesheet" href="css/styles.css">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        body {
+            background: #ffffff;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Lado izquierdo: imagen */
+        .login-image-side {
+            flex: 1;
+            background: url('img/bg-login-estetica.jpg') center/cover;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 60px;
+        }
+        .login-image-side::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%);
+        }
+        .login-image-text {
+            position: relative;
+            z-index: 1;
+            color: white;
+        }
+        .login-image-text h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+        .login-image-text p {
+            font-size: 1rem;
+            opacity: 0.85;
+            max-width: 350px;
+            line-height: 1.6;
+        }
+
+        /* Lado derecho: formulario */
+        .login-form-side {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            background: #ffffff;
+            min-width: 400px;
+        }
+
+        .login-panel {
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+        }
+        .login-panel .logo {
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+        .login-panel h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            color: #111;
+            margin-bottom: 8px;
+        }
+        .login-panel .subtitle {
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        /* Google button area */
+        .google-btn-area {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        /* Divider */
+        .login-divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+            color: #ccc;
+            font-size: 0.8rem;
+        }
+        .login-divider::before,
+        .login-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #eee;
+        }
+
+        /* Features list */
+        .login-features {
+            text-align: left;
+            margin-top: 30px;
+        }
+        .login-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .login-feature:last-child { border: none; }
+        .login-feature .icon {
+            width: 36px;
+            height: 36px;
+            background: var(--pink-100);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 900px) {
+            .login-image-side { display: none; }
+            .login-form-side {
+                min-width: auto;
+                padding: 40px 25px;
+            }
+        }
+    </style>
 </head>
-<body style="background: url('img/bg-login-estetica.jpg') center/cover; justify-content: center; align-items: center; min-height: 100vh;">
-    
-
-
-
-    <div class="glass-panel" style="width: 100%; max-width: 400px; text-align: center; padding: 2rem; background: rgba(255,255,255,0.9); border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 100px;">
-        <h2 style="margin-bottom: 10px; font-family: 'Dancing Script', cursive; color: var(--pink-900); font-size: 3rem;">¡Hola de nuevo!</h2>
-        <p style="margin-bottom: 20px; font-family: 'Poppins', sans-serif;">Inicia sesión de forma segura para ver y agendar tus citas</p>
-        
-        <div id="g_id_onload"
-             data-client_id="430060962902-n7mf4gvnchnt4tlfrobr212sn7u5vhdr.apps.googleusercontent.com"
-             data-context="signin"
-             data-ux_mode="popup"
-             data-callback="manejarRespuestaGoogle"
-             data-auto_prompt="false">
+<body>
+    <div class="login-wrapper">
+        <!-- Lado imagen -->
+        <div class="login-image-side">
+            <div class="login-image-text">
+                <h2>Beauty Studio</h2>
+                <p>Transforma tu look con las mejores artistas de Los Mochis. Agenda, paga y disfruta.</p>
+            </div>
         </div>
 
-        <div style="display: flex; justify-content: center; margin: 30px 0;">
-            <div class="g_id_signin"
-                 data-type="standard"
-                 data-shape="pill"
-                 data-theme="outline"
-                 data-text="signin_with"
-                 data-size="large"
-                 data-logo_alignment="left">
+        <!-- Lado formulario -->
+        <div class="login-form-side">
+            <div class="login-panel anim-float">
+                <div class="logo" style="color: #333;">Beauty<span style="color: var(--pink-500);">Studio</span></div>
+
+                <h2>Bienvenida de vuelta</h2>
+                <p class="subtitle">Inicia sesión con tu cuenta de Google para acceder a todos los servicios</p>
+
+                <!-- Botón de Google Sign-In -->
+                <div id="g_id_onload"
+                     data-client_id="430060962902-n7mf4gvnchnt4tlfrobr212sn7u5vhdr.apps.googleusercontent.com"
+                     data-context="signin"
+                     data-ux_mode="popup"
+                     data-callback="manejarRespuestaGoogle"
+                     data-auto_prompt="false">
+                </div>
+
+                <div class="google-btn-area">
+                    <div class="g_id_signin"
+                         data-type="standard"
+                         data-shape="pill"
+                         data-theme="outline"
+                         data-text="signin_with"
+                         data-size="large"
+                         data-logo_alignment="left">
+                    </div>
+                </div>
+
+                <div class="login-divider">Al ingresar aceptas nuestros términos</div>
+
+                <!-- Beneficios -->
+                <div class="login-features">
+                    <div class="login-feature">
+                        <span class="icon">📅</span>
+                        <span>Agenda citas desde cualquier dispositivo</span>
+                    </div>
+                    <div class="login-feature">
+                        <span class="icon">💳</span>
+                        <span>Paga tu anticipo de forma segura con tarjeta</span>
+                    </div>
+                    <div class="login-feature">
+                        <span class="icon">📋</span>
+                        <span>Consulta tu historial de reservaciones</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
- <script>
+    <script>
         // Esta función atrapa la respuesta exitosa de Google
         function manejarRespuestaGoogle(response) {
             
-            // 1. Decodificar los datos que nos manda Google
-            const base64Url = response.credential.split('.')[1];
-            const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-            const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
-                return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-            }).join(''));
-            
-            const datosUsuario = JSON.parse(jsonPayload);
-            
-            // 2. Enviar los datos al servidor PHP para guardarlos en MySQL
+            // 1. Enviar el token JWT completo al backend para validación segura
             fetch('api/auth_google.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
-                    nombre: datosUsuario.name,
-                    email: datosUsuario.email,
-                    foto: datosUsuario.picture
+                    credential: response.credential
                 })
             })
             .then(respuesta => respuesta.json())
             .then(data => {
                 if(data.exito) {
-                    // Guardar ID y sesión localmente
+                    // Guardar datos de sesión localmente
                     localStorage.setItem('sesionActiva', 'true');
-                    localStorage.setItem('usuarioNombre', datosUsuario.name);
-                    localStorage.setItem('usuarioEmail', datosUsuario.email);
-                    localStorage.setItem('usuarioFoto', datosUsuario.picture);
-                    localStorage.setItem('id_usuario_db', data.id_usuario); // Guardamos su ID de la base de datos
+                    localStorage.setItem('usuarioNombre', data.nombre);
+                    localStorage.setItem('usuarioEmail', data.email);
+                    localStorage.setItem('usuarioFoto', data.foto);
+                    localStorage.setItem('id_usuario_db', data.id_usuario);
                     
-                    // 3. Forzar el salto a la página de reservaciones
+                    // Redirigir a reservaciones
                     window.location.replace('reservaciones.html');
                 } else {
-                    alert("Hubo un error al registrar tu usuario en la base de datos.");
+                    alert("Error: " + (data.error || "No se pudo iniciar sesión"));
                 }
             })
-            .catch(error => console.error('Error:', error));
+            .catch(error => {
+                console.error('Error:', error);
+                alert("Hubo un problema al conectar con el servidor.");
+            });
         }
     </script>
 

@@ -2,12 +2,364 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pago seguro | Beauty Studio</title>
     <link rel="stylesheet" href="css/styles.css">
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        /* ===== PAGO CON STRIPE - ESTILOS ===== */
+        .payment-wrapper {
+            display: flex;
+            gap: 40px;
+            max-width: 960px;
+            margin: 0 auto;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        /* --- Tarjeta 3D Preview --- */
+        .card-preview-area {
+            flex: 1;
+            min-width: 320px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            position: sticky;
+            top: 120px;
+        }
+
+        .credit-card-preview {
+            width: 380px;
+            height: 230px;
+            border-radius: 18px;
+            padding: 30px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Poppins', monospace;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+        }
+        .credit-card-preview:hover {
+            transform: perspective(600px) rotateY(-5deg) rotateX(3deg);
+        }
+        .credit-card-preview::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 40%, rgba(235, 47, 150, 0.15), transparent 50%),
+                        radial-gradient(circle at 70% 60%, rgba(247, 89, 171, 0.1), transparent 50%);
+            pointer-events: none;
+        }
+        .card-chip {
+            width: 50px;
+            height: 38px;
+            background: linear-gradient(135deg, #d4a843, #f5d478, #d4a843);
+            border-radius: 8px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .card-chip::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30px;
+            height: 22px;
+            border: 1.5px solid rgba(160, 120, 40, 0.4);
+            border-radius: 3px;
+        }
+        .card-contactless {
+            position: absolute;
+            top: 35px;
+            left: 90px;
+            opacity: 0.5;
+        }
+        .card-contactless span {
+            display: block;
+            width: 12px;
+            height: 12px;
+            border: 2px solid white;
+            border-radius: 50%;
+            border-bottom-color: transparent;
+            border-left-color: transparent;
+            transform: rotate(-45deg);
+            margin-bottom: -8px;
+            margin-left: -3px;
+        }
+        .card-number-display {
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            font-weight: 400;
+            margin-bottom: 20px;
+            font-family: 'Courier New', monospace;
+        }
+        .card-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .card-name-display {
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+        .card-name-display small {
+            display: block;
+            font-size: 0.6rem;
+            opacity: 0.6;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+        .card-brand-logo {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+
+        /* Stripe Elements */
+        .stripe-element-container {
+            padding: 14px 16px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            background: #fafafa;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+        .stripe-element-container.StripeElement--focus {
+            border-color: var(--pink-500);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(247, 89, 171, 0.1);
+        }
+        .stripe-element-container.StripeElement--invalid {
+            border-color: #e74c3c;
+        }
+        #card-errors {
+            color: #e74c3c;
+            font-size: 0.85rem;
+            margin-top: -15px;
+            margin-bottom: 15px;
+            min-height: 20px;
+        }
+
+        /* Marcas aceptadas */
+        .accepted-brands {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            justify-content: center;
+        }
+        .brand-badge {
+            background: white;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #333;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .brand-badge .dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dot-visa { background: #1a1f71; }
+        .dot-mc { background: #eb001b; }
+        .dot-amex { background: #006fcf; }
+
+        /* Seguridad */
+        .security-badges {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+        }
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        /* --- Formulario de pago --- */
+        .payment-form-area {
+            flex: 1;
+            min-width: 340px;
+        }
+
+        .payment-form-panel {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(235, 47, 150, 0.08);
+            border: 1px solid var(--pink-200);
+        }
+        .payment-form-panel h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
+            color: #111;
+            margin-bottom: 5px;
+        }
+        .payment-form-panel .subtitle {
+            color: #999;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 6px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            margin: 0;
+        }
+        .form-group input:focus {
+            border-color: var(--pink-500);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(247, 89, 171, 0.1);
+            outline: none;
+        }
+
+        .amount-display {
+            background: linear-gradient(135deg, var(--pink-100), #fff0f6);
+            border: 2px solid var(--pink-200);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 25px;
+        }
+        .amount-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 0;
+        }
+        .amount-row .label { font-size: 0.9rem; color: #666; }
+        .amount-row .value { font-weight: 600; color: #333; font-family: 'Poppins', sans-serif; }
+        .amount-row.total {
+            border-top: 2px solid var(--pink-200);
+            margin-top: 10px;
+            padding-top: 12px;
+        }
+        .amount-row.total .value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--pink-600);
+        }
+
+        .btn-pay {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--pink-600), var(--pink-500));
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(235, 47, 150, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .btn-pay:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(235, 47, 150, 0.45);
+        }
+        .btn-pay:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Resumen de reservación */
+        .booking-summary {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--pink-500);
+        }
+        .booking-summary h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+        .booking-summary p {
+            font-size: 0.9rem;
+            color: #444;
+            margin: 4px 0;
+        }
+
+        /* Modal de éxito */
+        .success-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #10b981, #34d399);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .payment-wrapper { flex-direction: column; }
+            .card-preview-area { position: static; }
+            .credit-card-preview { width: 100%; max-width: 380px; height: auto; aspect-ratio: 1.7/1; }
+        }
+    </style>
 </head>
-<body>
-        <header>
-        <nav class="navbar">
+<body style="background: #ffffff;">
+    <header>
+        <nav class="navbar" style="background: rgba(255,255,255,0.95); box-shadow: 0 1px 10px rgba(0,0,0,0.05);">
             <div id="zona-perfil" style="display: none; align-items: center; gap: 10px;">
                 <img id="foto-perfil" src="" alt="Perfil" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--pink-500);">
                 <div style="display: flex; flex-direction: column; line-height: 1.2;">
@@ -16,53 +368,268 @@
                 </div>
             </div>
 
-            <div class="logo">Beauty<span>Studio</span></div>
-            <ul class="nav-links">
+            <div class="logo" style="color: #333;">Beauty<span style="color: var(--pink-500);">Studio</span></div>
+            <button class="hamburger" id="hamburger-btn" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="servicios.html">Servicios</a></li>
                 <li><a href="catalogo.html">Tienda</a></li>
-                <li><a href="estilistas.html">Nuestras artistas</a></li>
+                <li><a href="estilistas.html">Conócenos</a></li>
                 <li id="nav-login"><a href="login.html">Ingresar</a></li>
-                <li id="nav-mis-citas" style="display: none;"><a href="mis_reservaciones.html" style="color: var(--pink-600); font-weight: bold;">Mis Citas</a></li>
-                
-                <li><a href="reservaciones.html" class="btn-primary">Agendar cita</a></li>
+                <li id="nav-mis-citas" style="display: none;"><a href="mis_reservaciones.html" style="color: var(--pink-600); font-weight: bold;">Mis citas</a></li>
+                <li><a href="reservaciones.html" class="btn-primary" style="box-shadow: none;">Agendar cita</a></li>
             </ul>
         </nav>
     </header>
-    <main class="container">
-        <div class="glass-panel" style="text-align: center; max-width: 700px; margin: 0 auto;">
-            <h2>Confirma tu reservación</h2>
-            <img src="img/icono-transferencia.png" alt="Transferencia" style="width: 100px; margin: 20px 0;">
-            <p style="font-size: 1.2rem; margin-bottom: 20px;">Para asegurar tu espacio, realiza una transferencia SPEI por el anticipo de $200 MXN.</p>
-            
-            <div style="background: var(--pink-100); padding: 20px; border-radius: 10px; border: 2px dashed var(--pink-500); margin-bottom: 30px;">
-                <h3 style="color: var(--pink-600); font-family: 'Poppins', sans-serif;">Datos bancarios</h3>
-                <p><strong>Banco:</strong> BBVA México</p>
-                <p><strong>CLABE:</strong> 0123 4567 8901 2345 67</p>
-                <p><strong>Titular:</strong> Beauty Studio Los Mochis</p>
+
+    <main class="container" style="padding-top: 40px; padding-bottom: 60px;">
+        <div style="text-align: center; margin-bottom: 40px;" class="anim-float">
+            <p style="text-transform: uppercase; letter-spacing: 3px; color: var(--pink-500); font-weight: 600; font-size: 0.85rem; margin-bottom: 10px;">Pago seguro con Stripe</p>
+            <h1 style="font-family: 'Poppins', sans-serif; font-size: 2.5rem; color: #111; line-height: 1.2;">
+                Confirma tu <span style="font-family: 'Dancing Script', cursive; color: var(--pink-600); font-size: 3rem;">reservación</span>
+            </h1>
+        </div>
+
+        <div class="payment-wrapper">
+            <!-- Lado izquierdo: Preview de tarjeta -->
+            <div class="card-preview-area anim-float delay-1">
+                <div class="credit-card-preview" id="card-preview">
+                    <div class="card-brand-logo">VISA</div>
+                    <div class="card-chip"></div>
+                    <div class="card-contactless">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="card-number-display">•••• •••• •••• ••••</div>
+                    <div class="card-bottom">
+                        <div class="card-name-display">
+                            <small>Titular</small>
+                            <span id="card-name-display">TU NOMBRE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accepted-brands">
+                    <div class="brand-badge"><span class="dot dot-visa"></span> Visa</div>
+                    <div class="brand-badge"><span class="dot dot-mc"></span> Mastercard</div>
+                    <div class="brand-badge"><span class="dot dot-amex"></span> Amex</div>
+                </div>
+
+                <div class="security-badges">
+                    <div class="security-badge">🔒 Cifrado SSL</div>
+                    <div class="security-badge">🛡️ Protegido por Stripe</div>
+                </div>
             </div>
 
-            <form id="form-pago">
-                <label style="display: block; text-align: left; font-weight: bold;">Sube la captura de tu transferencia:</label>
-                <input type="file" accept="image/*" required style="background: white;">
-                <button type="submit" class="btn-primary">Finalizar y enviar a revisión</button>
-            </form>
+            <!-- Lado derecho: Formulario Stripe -->
+            <div class="payment-form-area anim-float delay-2">
+                <div class="payment-form-panel">
+                    <h2>Datos de pago</h2>
+                    <p class="subtitle">Tu información es procesada de forma segura por Stripe</p>
+
+                    <!-- Resumen de la cita -->
+                    <div class="booking-summary">
+                        <h4>Tu reservación</h4>
+                        <p><strong>Servicio:</strong> <span id="resumen-servicio">Cargando...</span></p>
+                        <p><strong>Especialista:</strong> <span id="resumen-estilista">Cargando...</span></p>
+                    </div>
+
+                    <!-- Desglose de monto -->
+                    <div class="amount-display">
+                        <div class="amount-row">
+                            <span class="label">Precio del servicio</span>
+                            <span class="value" id="precio-total-display">$0.00</span>
+                        </div>
+                        <div class="amount-row total">
+                            <span class="label">Anticipo (50%)</span>
+                            <span class="value" id="anticipo-display">$0.00</span>
+                        </div>
+                    </div>
+
+                    <form id="form-pago">
+                        <div class="form-group">
+                            <label for="card-holder-name">Nombre del titular</label>
+                            <input type="text" id="card-holder-name" placeholder="Como aparece en la tarjeta" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Datos de tarjeta</label>
+                            <div id="card-element" class="stripe-element-container">
+                                <!-- Stripe Elements se monta aquí -->
+                            </div>
+                            <div id="card-errors" role="alert"></div>
+                        </div>
+
+                        <button type="submit" class="btn-pay" id="btn-pagar">
+                            <span class="spinner" id="pay-spinner"></span>
+                            <span id="btn-pay-text">Pagar anticipo</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
         </div>
     </main>
 
+    <!-- Modal de éxito -->
     <div class="modal-overlay" id="modal-exito">
-        <div class="modal-content">
-            <h2 style="color: var(--pink-500); margin-bottom: 10px;">¡Reservación exitosa!</h2>
-            <p style="margin-bottom: 20px;">Tu comprobante ha sido enviado.</p>
-            <div style="text-align: left; background: #f9f9f9; padding: 15px; border-radius: 10px; font-size: 0.9rem; margin-bottom: 20px;">
-                <p><strong>Servicio:</strong> <span id="resumen-servicio">Cargando...</span></p>
-                <p><strong>Especialista:</strong> <span id="resumen-estilista">Cargando...</span></p>
-                <p><strong>Anticipo pagado:</strong> $200.00 MXN</p>
+        <div class="modal-content" style="max-width: 440px;">
+            <div class="success-icon">✓</div>
+            <h2 style="color: #111; margin-bottom: 8px; font-family: 'Poppins', sans-serif; font-size: 1.5rem;">¡Pago exitoso!</h2>
+            <p style="color: #888; margin-bottom: 25px; font-size: 0.95rem;">Tu reservación ha sido confirmada</p>
+            <div style="text-align: left; background: #f8f9fa; padding: 18px; border-radius: 12px; font-size: 0.9rem; margin-bottom: 25px;">
+                <p style="margin: 5px 0;"><strong>Servicio:</strong> <span id="modal-servicio">—</span></p>
+                <p style="margin: 5px 0;"><strong>Especialista:</strong> <span id="modal-estilista">—</span></p>
+                <p style="margin: 5px 0;"><strong>Anticipo pagado:</strong> <span id="modal-monto" style="color: #10b981; font-weight: 600;">—</span></p>
+                <p style="margin: 5px 0;"><strong>Tarjeta:</strong> •••• <span id="modal-ultimos4">****</span></p>
             </div>
-            <a href="index.html" class="btn-primary" style="width: 100%;">Volver al inicio</a>
+            <a href="mis_reservaciones.html" class="btn-primary" style="width: 100%; text-align: center;">Ver mis citas</a>
         </div>
     </div>
 
+    <footer style="background: #ffffff; border-top: 1px solid var(--pink-200); color: #666; padding: 40px 20px; text-align: center;">
+        <p>Beauty Studio Los Mochis &copy; 2026. Pagos seguros con Stripe.</p>
+    </footer>
+
     <script src="js/main.js"></script>
+    <script>
+    // =====================================================
+    // STRIPE PAYMENT LOGIC
+    // =====================================================
+    (function() {
+        // ---- Configuración de Stripe ----
+        // IMPORTANTE: Reemplaza con tu llave pública de Stripe
+        const STRIPE_PK = 'pk_test_TU_LLAVE_PUBLICA_AQUI';
+        
+        // Inicializar Stripe
+        const stripe = Stripe(STRIPE_PK);
+        const elements = stripe.elements({
+            fonts: [{ cssSrc: 'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap' }]
+        });
+        
+        // Crear elemento de tarjeta
+        const cardElement = elements.create('card', {
+            style: {
+                base: {
+                    fontFamily: "'Poppins', sans-serif",
+                    fontSize: '16px',
+                    color: '#333',
+                    '::placeholder': { color: '#aab7c4' }
+                },
+                invalid: { color: '#e74c3c' }
+            },
+            hidePostalCode: true
+        });
+        cardElement.mount('#card-element');
+        
+        // Mostrar errores de validación de tarjeta
+        cardElement.on('change', function(event) {
+            const errorDiv = document.getElementById('card-errors');
+            errorDiv.textContent = event.error ? event.error.message : '';
+        });
+        
+        // ---- Cargar datos de la reservación ----
+        const servicioSeleccionado = localStorage.getItem('servicioSeleccionado') || 'Servicio';
+        const estilistaSeleccionada = localStorage.getItem('estilistaSeleccionada') || 'Especialista';
+        const precioTotal = parseFloat(localStorage.getItem('precioServicio')) || 0;
+        const anticipo = precioTotal * 0.5; // 50% de anticipo
+        const idReservacion = localStorage.getItem('id_reservacion');
+        
+        document.getElementById('resumen-servicio').textContent = servicioSeleccionado;
+        document.getElementById('resumen-estilista').textContent = estilistaSeleccionada;
+        document.getElementById('precio-total-display').textContent = '$' + precioTotal.toFixed(2) + ' MXN';
+        document.getElementById('anticipo-display').textContent = '$' + anticipo.toFixed(2) + ' MXN';
+        document.getElementById('btn-pay-text').textContent = 'Pagar $' + anticipo.toFixed(2) + ' MXN';
+        
+        // Nombre del titular → preview
+        const cardHolderInput = document.getElementById('card-holder-name');
+        const cardNameDisplay = document.getElementById('card-name-display');
+        cardHolderInput.addEventListener('input', function() {
+            cardNameDisplay.textContent = this.value.toUpperCase() || 'TU NOMBRE';
+        });
+        
+        // ---- Envío del formulario ----
+        const form = document.getElementById('form-pago');
+        const btnPagar = document.getElementById('btn-pagar');
+        const btnText = document.getElementById('btn-pay-text');
+        const spinner = document.getElementById('pay-spinner');
+        
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!idReservacion) {
+                alert('No se encontró la reservación. Por favor, regresa a agendar tu cita.');
+                window.location.href = 'reservaciones.html';
+                return;
+            }
+            
+            // Deshabilitar botón
+            btnPagar.disabled = true;
+            btnText.textContent = 'Procesando...';
+            spinner.style.display = 'block';
+            
+            try {
+                // 1. Crear PaymentIntent en nuestro backend
+                const respuesta = await fetch('api/crear_pago.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        id_reservacion: idReservacion,
+                        monto: anticipo
+                    })
+                });
+                const datosPI = await respuesta.json();
+                
+                if (!datosPI.exito) {
+                    throw new Error(datosPI.error || 'Error al crear el pago');
+                }
+                
+                // 2. Confirmar el pago con Stripe.js
+                const { error, paymentIntent } = await stripe.confirmCardPayment(
+                    datosPI.client_secret,
+                    {
+                        payment_method: {
+                            card: cardElement,
+                            billing_details: {
+                                name: cardHolderInput.value
+                            }
+                        }
+                    }
+                );
+                
+                if (error) {
+                    throw new Error(error.message);
+                }
+                
+                if (paymentIntent.status === 'succeeded') {
+                    // 3. Confirmar en nuestro backend y guardar en BD
+                    const confirmacion = await fetch('api/confirmar_pago.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            payment_intent_id: paymentIntent.id,
+                            id_reservacion: idReservacion,
+                            id_usuario: localStorage.getItem('id_usuario_db')
+                        })
+                    });
+                    const datosConf = await confirmacion.json();
+                    
+                    // 4. Mostrar modal de éxito
+                    document.getElementById('modal-servicio').textContent = servicioSeleccionado;
+                    document.getElementById('modal-estilista').textContent = estilistaSeleccionada;
+                    document.getElementById('modal-monto').textContent = '$' + anticipo.toFixed(2) + ' MXN';
+                    document.getElementById('modal-ultimos4').textContent = datosConf.ultimos4 || '****';
+                    
+                    document.getElementById('modal-exito').style.display = 'flex';
+                }
+            } catch (err) {
+                alert('Error en el pago: ' + err.message);
+                btnPagar.disabled = false;
+                btnText.textContent = 'Pagar $' + anticipo.toFixed(2) + ' MXN';
+                spinner.style.display = 'none';
+            }
+        });
+    })();
+    </script>
 </body>
 </html>

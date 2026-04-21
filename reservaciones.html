@@ -2,12 +2,163 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Agendar | Beauty Studio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar cita | Beauty Studio</title>
     <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body { background: #ffffff; }
+        
+        .booking-hero {
+            background: linear-gradient(135deg, var(--pink-100) 0%, #fff5f9 100%);
+            padding: 60px 5% 40px;
+            text-align: center;
+        }
+        
+        .booking-form-wrapper {
+            max-width: 650px;
+            margin: -30px auto 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .booking-panel {
+            background: white;
+            border-radius: 24px;
+            padding: 45px;
+            box-shadow: 0 15px 40px rgba(235, 47, 150, 0.1);
+            border: 1px solid var(--pink-200);
+        }
+
+        .booking-panel h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            color: #111;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+        .booking-panel .subtitle {
+            text-align: center;
+            color: #999;
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+        }
+
+        .form-group-booking {
+            margin-bottom: 22px;
+        }
+        .form-group-booking label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #444;
+            margin-bottom: 8px;
+        }
+        .form-group-booking select,
+        .form-group-booking input {
+            margin: 0;
+            padding: 14px 16px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            background: #fafafa;
+            transition: all 0.3s;
+        }
+        .form-group-booking select:focus,
+        .form-group-booking input:focus {
+            border-color: var(--pink-500);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(247, 89, 171, 0.1);
+        }
+
+        /* Precio preview */
+        .price-preview {
+            background: linear-gradient(135deg, var(--pink-100), #fff0f6);
+            border: 2px solid var(--pink-200);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 25px;
+            display: none;
+        }
+        .price-preview.visible { display: block; }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 0;
+            font-size: 0.9rem;
+        }
+        .price-row .label { color: #666; }
+        .price-row .value { font-weight: 600; color: #333; }
+        .price-row.total {
+            border-top: 2px solid var(--pink-200);
+            margin-top: 8px;
+            padding-top: 10px;
+        }
+        .price-row.total .value {
+            color: var(--pink-600);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .btn-submit-booking {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--pink-600), var(--pink-500));
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(235, 47, 150, 0.3);
+        }
+        .btn-submit-booking:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(235, 47, 150, 0.45);
+        }
+        .btn-submit-booking:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Steps indicator */
+        .steps-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 35px;
+        }
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #bbb;
+        }
+        .step.active { color: var(--pink-600); font-weight: 600; }
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: #eee;
+            color: #999;
+        }
+        .step.active .step-number {
+            background: linear-gradient(135deg, var(--pink-600), var(--pink-500));
+            color: white;
+        }
+    </style>
 </head>
-<body style="background: url('img/bg-patron-rosa.jpg') repeat;">
+<body>
     <header>
-        <nav class="navbar">
+        <nav class="navbar" style="background: rgba(255,255,255,0.95); box-shadow: 0 1px 10px rgba(0,0,0,0.05);">
             <div id="zona-perfil" style="display: none; align-items: center; gap: 10px;">
                 <img id="foto-perfil" src="" alt="Perfil" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--pink-500);">
                 <div style="display: flex; flex-direction: column; line-height: 1.2;">
@@ -16,47 +167,111 @@
                 </div>
             </div>
 
-            <div class="logo">Beauty<span>Studio</span></div>
-            <ul class="nav-links">
+            <div class="logo" style="color: #333;">Beauty<span style="color: var(--pink-500);">Studio</span></div>
+            <button class="hamburger" id="hamburger-btn" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Inicio</a></li>
                 <li><a href="servicios.html">Servicios</a></li>
                 <li><a href="catalogo.html">Tienda</a></li>
-                <li><a href="estilistas.html">Nuestras artistas</a></li>
+                <li><a href="estilistas.html">Conócenos</a></li>
                 <li id="nav-login"><a href="login.html">Ingresar</a></li>
-                <li id="nav-mis-citas" style="display: none;"><a href="mis_reservaciones.html" style="color: var(--pink-600); font-weight: bold;">Mis Citas</a></li>
-                <li><a href="reservaciones.html" class="btn-primary">Agendar cita</a></li>
+                <li id="nav-mis-citas" style="display: none;"><a href="mis_reservaciones.html" style="color: var(--pink-600); font-weight: bold;">Mis citas</a></li>
+                <li><a href="reservaciones.html" class="btn-primary" style="box-shadow: none;">Agendar cita</a></li>
             </ul>
         </nav>
     </header>
 
-    <main class="container" style="display: flex; justify-content: center; align-items: center;">
-        <div class="glass-panel" style="width: 100%; max-width: 600px;">
-            <h2 style="text-align: center; color: var(--pink-900);">Reserva tu cita</h2>
-            
-            <form id="form-reservacion">
-                <label>Selecciona tu servicio</label>
-                <select id="select-servicio" required>
-                    <option value="">Elegir servicio...</option>
-                    <option value="unas">Uñas acrílicas / Retoque</option>
-                    <option value="cabello">Balayage / Keratina</option>
-                    <option value="spa">Pestañas / Cejas</option>
-                </select>
+    <!-- Hero -->
+    <section class="booking-hero">
+        <div class="anim-float">
+            <p style="text-transform: uppercase; letter-spacing: 3px; color: var(--pink-500); font-weight: 600; font-size: 0.8rem; margin-bottom: 10px;">Agenda en línea</p>
+            <h1 style="font-family: 'Poppins', sans-serif; font-size: 2.5rem; color: #111;">
+                Reserva tu <span style="font-family: 'Dancing Script', cursive; color: var(--pink-600); font-size: 3.2rem;">cita</span>
+            </h1>
+        </div>
+    </section>
 
-                <label>Elige a tu especialista</label>
-                <select id="select-estilista" required disabled>
-                    <option value="">Primero elige un servicio...</option>
-                </select>
+    <main>
+        <div class="booking-form-wrapper anim-float delay-1">
+            <div class="booking-panel">
+                <!-- Steps -->
+                <div class="steps-bar">
+                    <div class="step active"><span class="step-number">1</span> Seleccionar</div>
+                    <div class="step"><span class="step-number">2</span> Pagar</div>
+                    <div class="step"><span class="step-number">3</span> ¡Listo!</div>
+                </div>
 
-                <label>Fecha de la cita</label>
-                <input type="date" id="fecha-cita" required>
+                <form id="form-reservacion">
+                    <div class="form-group-booking">
+                        <label>¿Qué servicio necesitas?</label>
+                        <select id="select-servicio" required>
+                            <option value="">Elegir servicio...</option>
+                            <optgroup label="💅 Uñas">
+                                <option value="unas" data-servicio="Acrílico Full Set" data-precio="450">Acrílico Full Set — $450</option>
+                                <option value="unas" data-servicio="Retoque Acrílico" data-precio="300">Retoque Acrílico — $300</option>
+                                <option value="unas" data-servicio="Gelish sobre natural" data-precio="200">Gelish sobre natural — $200</option>
+                                <option value="unas" data-servicio="Manicura Rusa Spa" data-precio="350">Manicura Rusa Spa — $350</option>
+                            </optgroup>
+                            <optgroup label="💇‍♀️ Cabello">
+                                <option value="cabello" data-servicio="Balayage / Efectos" data-precio="1500">Balayage / Efectos — $1,500</option>
+                                <option value="cabello" data-servicio="Tinte Global" data-precio="800">Tinte Global — $800</option>
+                                <option value="cabello" data-servicio="Aplicación de Keratina" data-precio="1200">Aplicación de Keratina — $1,200</option>
+                                <option value="cabello" data-servicio="Corte y Moldeado" data-precio="250">Corte y Moldeado — $250</option>
+                            </optgroup>
+                            <optgroup label="✨ Cuidado Personal">
+                                <option value="spa" data-servicio="Lifting de Pestañas" data-precio="400">Lifting de Pestañas — $400</option>
+                                <option value="spa" data-servicio="Extensiones de Pestañas" data-precio="600">Extensiones de Pestañas — $600</option>
+                                <option value="spa" data-servicio="Laminado de Cejas" data-precio="300">Laminado de Cejas — $300</option>
+                                <option value="spa" data-servicio="Diseño de Cejas" data-precio="150">Diseño de Cejas — $150</option>
+                            </optgroup>
+                        </select>
+                    </div>
 
-                <label>Hora preferida (Intervalos de 1 hr)</label>
-                <input type="time" id="hora-cita" min="09:00" max="19:00" step="3600" required>
+                    <div class="form-group-booking">
+                        <label>Elige a tu especialista</label>
+                        <select id="select-estilista" required disabled>
+                            <option value="">Primero elige un servicio...</option>
+                        </select>
+                    </div>
 
-                <button type="submit" class="btn-primary" style="width: 100%;">Continuar al pago</button>
-            </form>
+                    <div class="form-group-booking">
+                        <label>Fecha de la cita</label>
+                        <input type="date" id="fecha-cita" required>
+                    </div>
+
+                    <div class="form-group-booking">
+                        <label>Hora preferida</label>
+                        <input type="time" id="hora-cita" min="09:00" max="19:00" step="3600" required>
+                    </div>
+
+                    <!-- Price preview -->
+                    <div class="price-preview" id="price-preview">
+                        <div class="price-row">
+                            <span class="label">Servicio seleccionado</span>
+                            <span class="value" id="preview-servicio-nombre">—</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="label">Precio total</span>
+                            <span class="value" id="preview-precio-total">$0</span>
+                        </div>
+                        <div class="price-row total">
+                            <span class="label">Anticipo a pagar (50%)</span>
+                            <span class="value" id="preview-anticipo">$0</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit-booking" id="btn-continuar">Continuar al pago →</button>
+                </form>
+            </div>
         </div>
     </main>
+
+    <footer style="background: #ffffff; border-top: 1px solid var(--pink-200); color: #666; padding: 40px 20px; text-align: center;">
+        <p>Beauty Studio Los Mochis &copy; 2026. Todos los derechos reservados.</p>
+    </footer>
+
     <script src="js/main.js"></script>
 </body>
 </html>
